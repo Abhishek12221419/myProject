@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fetch User</title>
+</head>
+<body>
+    <h1>Fetch User by ID</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="user_id">Enter User ID (1-10): </label>
+        <input type="number" name="user_id" required>
+        <button type="submit">Fetch</button>
+    </form>
+
+    {% if user_data %}
+        <h2>User Details</h2>
+        <p><strong>Name:</strong> {{ user_data.name }}</p>
+        <p><strong>Email:</strong> {{ user_data.email }}</p>
+        <p><strong>Phone:</strong> {{ user_data.phone }}</p>
+        <p><strong>Website:</strong> {{ user_data.website }}</p>
+    {% elif error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
